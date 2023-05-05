@@ -1,6 +1,6 @@
 body {
     color-scheme: light dark;
-    color: rgba(255, 255, 255, 0.87);
+    color: rgba(209, 209, 209, 0.87);
     background-color: #242424;
 
     font-family:'IBM Plex Sans', sans-serif , 'Courier New', Courier, monospace;
@@ -10,8 +10,38 @@ body {
     overflow: hidden;
     overflow:-moz-hidden-unscrollable;
 }
+
 header,footer,main{
     display:block;
+}
+nav,ul,li{
+    list-style: none;
+    margin-top: 1rem;
+}
+
+nav{
+    margin-top:2rem;
+}
+
+a{
+    outline: none;
+    text-decoration: none;
+    font-size: inherit;
+    color:inherit;
+}
+a:hover{
+    color:rgba(153, 152, 152, 0.85);
+    cursor: pointer;
+}
+a:visited{
+    text-decoration: none;
+    color: inherit;
+}
+button{
+    border: none;
+    background-color: inherit;
+    color: inherit;
+    font-family: inherit;
 }
 
 #root{
@@ -29,26 +59,6 @@ header,footer,main{
 
 }
 
-nav,ul,li{
-    list-style: none;
-    margin-top: 1rem;
-}
-
-nav{
-    margin-top:2rem;
-
-}
-
-a{
-    outline: none;
-    text-decoration: none;
-}
-a:visited{
-    text-decoration: none;
-    color: inherit;
-}
-
-
 .rs-content{
     overflow: hidden;
     width: 100%;
@@ -64,7 +74,24 @@ a:visited{
     object-fit: cover;
 }
 
-@media screen and (max-width: 1430px){
+.collapsible{
+    cursor: pointer;
+    border:none;
+    text-align: center;
+    outline: none;
+    font-size: inherit;
+}
+.active, .collapsible:hover{
+    color:rgba(153, 152, 152, 0.85);
+}
+.collapse-content{
+    margin-left: -1.5rem;
+    padding: 0 18px;
+    display: none;
+    overflow: hidden;
+}
+
+@media screen and (max-width: 1540px){
     .nav-contents{
         display:none;
     }
@@ -87,9 +114,6 @@ a:visited{
         height: auto;
     }
 }
-
-
-
 footer{
     position: absolute;
     bottom:18px;
