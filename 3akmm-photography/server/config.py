@@ -13,6 +13,6 @@ config = {
 firebase = pyrebase.initialize_app(config)
 storage = firebase.database()
 
-cloud_path = "imgs"
+cloud_path = "home"
 
 db = storage.child(cloud_path).get()
