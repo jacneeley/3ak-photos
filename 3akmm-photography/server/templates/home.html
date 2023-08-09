@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="content">
+    <div class="child-content">
+      {% for i in data.val() %}
+        {% for j in i %}
+          <img src = "{{i.get(j)}}">
+        {% endfor %}
+      {% endfor %}
+    </div>
+{% endblock %}

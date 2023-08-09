@@ -1,0 +1,173 @@
+body {
+    color-scheme: light dark;
+    color: rgba(209, 209, 209, 0.87);
+    background-color: #242424;
+  
+    font-family:'IBM Plex Sans', sans-serif , 'Courier New', Courier, monospace;
+    font-weight: 500;
+    font-size: larger;
+    text-rendering: optimizeLegibility;
+
+    overflow-x: hidden;
+
+  }
+  
+  header,footer,main{
+    display:block;
+  }
+  nav,ul,li{
+    list-style: none;
+    margin-top: 1rem;
+  }
+  
+  nav{
+    margin-top:2rem;
+  }
+  
+  a{
+    outline: none;
+    text-decoration: none;
+    font-size: inherit;
+    color:inherit;
+  }
+  a:hover{
+    color:rgba(71, 71, 71, 0.85);
+    cursor: pointer;
+  }
+  a:visited{
+    text-decoration: none;
+    color: inherit;
+  }
+  button{
+    border: none;
+    background-color: inherit;
+    color: inherit;
+    font-family: inherit;
+  }
+
+  img{
+    max-width:100%;
+    max-height:100%;
+    padding: 1rem;
+  }
+  
+  .header{
+    width: fit-content;
+    display: block;
+    float: left;
+    padding:5rem;
+    position: fixed;
+  }
+
+  .inner-header{
+    top:15px;
+    position: absolute;
+    padding: 0;
+    margin:0;
+  
+  }
+  .content{
+    float: right;
+    /* border: 3px solid red; */
+    margin: 0 auto;
+    max-width: 1000px;
+    max-height: auto;
+  }
+  
+  .child-content{
+    
+  }
+
+  .collapsible{
+    cursor: pointer;
+    border:none;
+    text-align: center;
+    outline: none;
+    font-size: inherit;
+  }
+  .active, .collapsible:hover{
+    color:rgba(153, 152, 152, 0.85);
+  }
+  .collapse-content{
+    margin-left: -1.5rem;
+    padding: 0 18px;
+    display: none;
+    overflow: hidden;
+  }
+
+  footer{
+    position: fixed;    
+    bottom:5px;
+    padding: 1rem;
+  }
+
+  @media only screen and (max-width: 1615px) {
+    body{
+      font-size: medium;
+    }
+    
+    .header{
+      position: relative;
+    }
+
+    .inner-header{
+      position: relative;
+    }
+
+    .nav{
+      display: inline;
+    }
+    
+    .nav-contents{
+      list-style-type: none;
+      margin: 0;
+      padding: 0; 
+    }
+
+    .nav-items{
+      display: inline;
+      padding: 7px 8px;
+      margin: 1rem;
+    }
+
+    .content{
+      float:none;
+      margin: none;
+      margin-top: -3.5rem;
+      padding: 1rem;
+      justify-items: center;
+      max-width: 1000px;
+      max-height: auto;
+    }
+
+    img{
+      padding:2px;
+    }
+
+    footer{
+      position: relative;
+    }
+
+  }
+
+  @media only screen and (max-width: 1066px) {
+    .content{
+      max-width: 500px;
+      max-height: auto;
+    }
+    
+    .nav-contents{
+      list-style-type: none;
+      width: auto;
+    }
+    
+    .nav-items{
+      padding: 0;
+      width: fit-content;
+    }
+  }
+
+  /* some mobile friendly menu here
+  @media only screen and (max-width: 930px){
+    
+  } */
