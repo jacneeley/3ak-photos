@@ -16,3 +16,5 @@ storage = firebase.database()
 cloud_path = "home"
 
 db = storage.child(cloud_path).get()
+
+print(db.val())
