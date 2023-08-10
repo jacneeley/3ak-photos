@@ -57,6 +57,7 @@ body {
     float: left;
     padding:5rem;
     position: fixed;
+    margin-left: -5rem;
   }
 
   .inner-header{
@@ -70,7 +71,7 @@ body {
     float: right;
     /* border: 3px solid red; */
     margin: 0 auto;
-    max-width: 1000px;
+    max-width: 1200px;
     max-height: auto;
   }
   
@@ -102,38 +103,9 @@ body {
   }
 
   @media only screen and (max-width: 1615px) {
-    body{
-      font-size: medium;
-    }
-    
-    .header{
-      position: relative;
-    }
-
-    .inner-header{
-      position: relative;
-    }
-
-    .nav{
-      display: inline;
-    }
-    
-    .nav-contents{
-      list-style-type: none;
-      margin: 0;
-      padding: 0; 
-    }
-
-    .nav-items{
-      display: inline;
-      padding: 7px 8px;
-      margin: 1rem;
-    }
-
     .content{
-      float:none;
-      margin: none;
-      margin-top: -3.5rem;
+      float:right;
+      margin: 0 auto;
       padding: 1rem;
       justify-items: center;
       max-width: 1000px;
@@ -145,24 +117,53 @@ body {
     }
 
     footer{
-      position: relative;
+      position: absolute;
     }
 
   }
 
-  @media only screen and (max-width: 1066px) {
+  @media only screen and (max-width: 1563px) {
     .content{
-      max-width: 500px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+  }
+
+  @media only screen and (max-width: 1367px) {
+    
+    body{
+      font-size: medium;
+    }
+    
+    .header{
+      position: relative;
+    }
+
+    .inner-header{
+      position: relative;
+    }
+    
+    .content{
+      float:None;
+      max-width: 750px;
       max-height: auto;
+    }
+    
+    .nav{
+      display: inline;
     }
     
     .nav-contents{
       list-style-type: none;
+      margin: 0;
+      padding: 0; 
       width: auto;
     }
-    
+
     .nav-items{
-      padding: 0;
+      display: inline;
+      padding: 7px 8px;
+      margin: 1rem;
       width: fit-content;
     }
   }
