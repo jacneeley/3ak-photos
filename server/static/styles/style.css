@@ -79,6 +79,10 @@ body {
     margin-left: -2rem;
   }
 
+  .nav-contents-mobile{
+    display:none;
+  }
+
   .collapsible{
     cursor: pointer;
     border:none;
