@@ -14,6 +14,7 @@ for (i=0; i < col.length; i++){
                 content.style.display = "block";
             }
         }
+        
         else {
             if (content.style.display == "inline"){
                 content.style.display = "none";

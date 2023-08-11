@@ -15,12 +15,12 @@ body {
   header,footer,main{
     display:block;
   }
-  nav,ul,li{
+  .nav,ul,li{
     list-style: none;
     margin-top: 1rem;
   }
   
-  nav{
+  .nav{
     margin-top:2rem;
   }
   
@@ -172,7 +172,32 @@ body {
     }
   }
 
-  /* some mobile friendly menu here
-  @media only screen and (max-width: 930px){
+  /* some mobile friendly menu here */
+  @media only screen and (max-width: 430px){
+    .nav{
+      margin: 0;
+    }
     
-  } */
+    .nav-contents-mobile{
+      display: inline;
+    }
+
+    .collapse-content{
+      display: block;
+      /* background-color: #404040; */
+      width: fit-content;
+      height: auto;
+    }
+
+    .nav-items{
+      display:block;
+    }
+
+    .nav-contents{
+      display: none;
+    }
+
+    footer{
+      position: relative;
+    }
+  }
