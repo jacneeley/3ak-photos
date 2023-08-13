@@ -183,7 +183,7 @@ body {
     }
 
     .collapse-content{
-      display: block;
+      display: none;
       /* background-color: #404040; */
       width: fit-content;
       height: auto;
