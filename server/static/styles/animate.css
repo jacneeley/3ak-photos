@@ -1,7 +1,7 @@
 #animation img {
     display: none;
     opacity: 1;
-    animation: fadeAnimation ease 10s;
+    animation: fadeAnimation ease 10.1s;
 }
 #animation img:first-child {
     display: block;   
