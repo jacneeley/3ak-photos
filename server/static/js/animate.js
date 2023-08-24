@@ -1,7 +1,7 @@
-const frames = document.getElementById("animation").children
+var frames = document.getElementById("animation").children
 const frameCount = frames.length;
-let i = 0
+let f = 0
 setInterval( function() {
-    frames[i % frameCount].style.display="none";
-    frames[++i % frameCount].style.display = "block";
+    frames[f % frameCount].style.display="none";
+    frames[++f % frameCount].style.display = "block";
 },10000);
