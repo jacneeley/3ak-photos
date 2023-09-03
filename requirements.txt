@@ -6,7 +6,7 @@ click==8.1.7
 colorama==0.4.6
 cryptography==41.0.3
 Deprecated==1.2.14
-Flask==2.3.3
+Flask==2.2.5
 gcloud==0.18.3
 googleapis-common-protos==1.60.0
 httplib2==0.22.0
