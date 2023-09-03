@@ -22,7 +22,6 @@ greenlet==2.0.2
 gunicorn==21.2.0
 httplib2==0.22.0
 idna==3.4
-ipykernel==6.23.0
 ipython==8.13.2
 itsdangerous==2.1.2
 jedi==0.18.2
