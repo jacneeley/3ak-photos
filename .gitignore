@@ -1,7 +1,7 @@
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
-*$py.class
+*$py.claMANIFESTss
 
 # C extensions
 *.so
@@ -14,7 +14,7 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
+# lib/
 lib64/
 parts/
 sdist/
@@ -122,9 +122,9 @@ celerybeat.pid
 
 # Environments
 .env
-.venv
+# .venv
 env/
-venv/
+# venv/
 ENV/
 env.bak/
 venv.bak/
