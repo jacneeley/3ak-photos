@@ -8,4 +8,4 @@ def home_page():
     return redirect(url_for("blueprint_home.home_page_imgs"))
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0",port=5000,debug=True)
