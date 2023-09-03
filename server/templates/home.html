@@ -3,9 +3,12 @@
 {% block content %}
 <div class="content">
     <div class="child-content">
-      <img src="{{data.val()[0].get('time')}}">
+      <div id = "animation">
+        {% for i in data.val() %}
+          {% for j in i %}
+          <img src = "{{i.get(j)}}">
+          {% endfor %}
+        {% endfor %}
+      </div>
     </div>
 {% endblock %}
-
-
-<!-- print(db.val()[0].get("time")) -->

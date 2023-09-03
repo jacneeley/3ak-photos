@@ -1,3 +1,6 @@
+html {
+  width: 100%;
+}
 body {
     color-scheme: light dark;
     color: rgba(209, 209, 209, 0.87);
@@ -10,17 +13,31 @@ body {
 
     overflow-x: hidden;
 
+    animation: fadeInAnimation ease 2s;
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+
+  }
+
+  @keyframes fadeInAnimation{
+    0% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 100%;
+    }
   }
   
   header,footer,main{
     display:block;
   }
-  nav,ul,li{
+  .nav,ul,li{
     list-style: none;
     margin-top: 1rem;
   }
   
-  nav{
+  .nav{
     margin-top:2rem;
   }
   
@@ -69,7 +86,6 @@ body {
   }
   .content{
     float: right;
-    /* border: 3px solid red; */
     margin: 0 auto;
     max-width: 1200px;
     max-height: auto;
@@ -77,6 +93,10 @@ body {
   
   .child-content{
     margin-left: -2rem;
+  }
+
+  .nav-contents-mobile{
+    display:none;
   }
 
   .collapsible{
@@ -168,7 +188,32 @@ body {
     }
   }
 
-  /* some mobile friendly menu here
-  @media only screen and (max-width: 930px){
+  /* some mobile friendly menu here */
+  @media only screen and (max-width: 430px){
+    .nav{
+      margin: 0;
+    }
     
-  } */
+    .nav-contents-mobile{
+      display: inline;
+    }
+
+    .collapse-content{
+      display: none;
+      /* background-color: #404040; */
+      width: fit-content;
+      height: auto;
+    }
+
+    .nav-items{
+      display:block;
+    }
+
+    .nav-contents{
+      display: none;
+    }
+
+    footer{
+      position: relative;
+    }
+  }

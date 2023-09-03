@@ -21,7 +21,6 @@ for (i=0; i < col.length; i++){
             else {
                 content.style.display = "inline";
             }
-        }
-        
+        } 
     });
 }
