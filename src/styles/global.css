@@ -55,7 +55,7 @@ body {
     text-decoration: none;
     color: inherit;
   }
-  button{
+  .nav-btn{
     border: none;
     background-color: inherit;
     color: inherit;
