@@ -1,22 +1,57 @@
 import { ref, getDatabase, onValue } from "firebase/database";
 import { database } from "./firebaseConfig";
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
-function DisplayImages(){
+export default function DisplayImages(){
 
     const [images, setImages] = useState([]);
 
     console.log(database);
-    const dbRef = ref(database, "images/");
-    console.log(dbRef);
     
-    onValue(dbRef, (snapshot) =>{
-        const data = Object.values(snapshot.val());
-        //console.log(data);
-        setImages(data);
-    });
 
-    console.log(setImages);
+    useEffect(() => {
+        const dbRef = ref(database, 'images');
+        return onValue(dbRef, (snapshot) => {
+            const data = snapshot.val();
+
+            if (snapshot.exists()) {
+                const imagePaths = Object.values(data);
+
+                // Check if the image path already exists in the images array
+                const newPath = imagePaths.filter(path => !images.includes(path));
+
+                //update state only if the new path is different
+                if (newPath.length > 0){
+                    setImages(prevImages => [...prevImages, ...newPath]);
+                }
+            }
+        });
+    }, [images]);
+
+    useEffect(() => {
+        let frames = document.getElementById("animate").children
+        const frameCount = frames.length;
+        let f = 0
+        const intervalId = setInterval(() => {
+            frames[f % frameCount].style.display="none";
+            frames[++f % frameCount].style.display = "block";
+        },10000);
+
+        return () => clearInterval(intervalId);
+    }, [images]);
+
+    //console.log(images);
+
+    return (
+        <div className="content">
+            <div className="child-content">
+                <div id="animate">
+                    {images.map((imagePath, index) => (
+                        <img key={index} src={imagePath} />
+                    ))}
+                </div>
+            </div>
+        </div>
+    )
 }
 
-export default DisplayImages
