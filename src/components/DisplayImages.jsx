@@ -2,7 +2,7 @@ import { ref, getDatabase, onValue } from "firebase/database";
 import { database } from "./firebaseConfig";
 import React, { useState, useEffect } from 'react';
 
-export default function DisplayImages(){
+export default function DisplayImages({ isSlideshow }){
 
     const [images, setImages] = useState([]);
 
@@ -28,29 +28,34 @@ export default function DisplayImages(){
         });
     }, [images]);
 
-    useEffect(() => {
-        let frames = document.getElementById("animate").children
-        const frameCount = frames.length;
-        let f = 0
-        const intervalId = setInterval(() => {
-            frames[f % frameCount].style.display="none";
-            frames[++f % frameCount].style.display = "block";
-        },10000);
+    //only use animation in this useEffect if "isSlideshow "is true.
+    if (isSlideshow){
+        useEffect(() => {
+                let frames = document.getElementById("animate").children
+                const frameCount = frames.length;
+                let f = 0
+                const intervalId = setInterval(() => {
+                    frames[f % frameCount].style.display="none";
+                    frames[++f % frameCount].style.display = "block";
+                },10000);
 
-        return () => clearInterval(intervalId);
-    }, [images]);
-
-    //console.log(images);
+                return () => clearInterval(intervalId);
+            
+        }, [images]);
+    }
 
     return (
         <div className="content">
+            {isSlideshow ? 
             <div className="child-content">
                 <div id="animate">
                     {images.map((imagePath, index) => (
-                        <img key={index} src={imagePath} />
-                    ))}
+                        <img key={index} src={imagePath} />))}
                 </div>
-            </div>
+            </div> : 
+            <div className="gallery">{images.map((imagePath, index) => (
+                        <img key={index} src={imagePath} />))}
+            </div>}
         </div>
     )
 }
