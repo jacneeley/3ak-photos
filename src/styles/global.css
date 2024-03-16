@@ -150,7 +150,7 @@ body {
     padding: 1rem;
   }
 
-  @media only screen and (max-width: 1615px) {
+  @media only screen and (max-width: 1500px) {
     .content{
       float:right;
       margin: 0 auto;
@@ -160,27 +160,21 @@ body {
       margin: 0;
     }
 
-    img{
+    .content img{
       width: 1000px;
     }
 
   }
 
-  @media only screen and (max-width: 1563px) {
-    img{
-      width: 800px;
-    }
-  }
-
   /* some mobile friendly menu here */
-  @media only screen and (max-width: 1080px) {
+  @media only screen and (max-width: 1185px) {
     
     body{
       font-size: medium;
     }
     
     .content{
-      float: right;
+      float: none;
       margin: 0 auto;
     }
   
