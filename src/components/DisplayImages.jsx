@@ -2,7 +2,7 @@ import { ref, getDatabase, onValue } from "firebase/database";
 import { database } from "./firebaseConfig";
 import React, { useState, useEffect } from 'react';
 
-export default function DisplayImages({ isSlideshow }){
+export default function DisplayImages({ isSlideshow, path }){
 
     const [images, setImages] = useState([]);
 
@@ -10,7 +10,7 @@ export default function DisplayImages({ isSlideshow }){
     
 
     useEffect(() => {
-        const dbRef = ref(database, 'images');
+        const dbRef = ref(database, path);
         return onValue(dbRef, (snapshot) => {
             const data = snapshot.val();
 
@@ -45,18 +45,20 @@ export default function DisplayImages({ isSlideshow }){
     }
 
     return (
-        <div className="content">
+        <>
             {isSlideshow ? 
-            <div className="child-content">
-                <div id="animate">
-                    {images.map((imagePath, index) => (
-                        <img key={index} src={imagePath} />))}
-                </div>
+                <div className="content">
+                    <div className="child-content">
+                        <div id="animate">
+                            {images.map((imagePath, index) => (
+                                <img key={index} src={imagePath} />))}
+                        </div>
+                    </div>
             </div> : 
             <div className="gallery">{images.map((imagePath, index) => (
                         <img key={index} src={imagePath} />))}
             </div>}
-        </div>
+        </>
     )
 }
 
