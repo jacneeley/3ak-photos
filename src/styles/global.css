@@ -63,8 +63,7 @@ body {
   }
 
   img{
-    
-    width: 1200px;
+    width: 1100px;
     height: auto;
     padding: 1rem;
   }
@@ -88,8 +87,6 @@ body {
   .content{
     float: right;
     margin: 0 auto;
-    max-width: 1200px;
-    max-height: auto;
   }
   
   .child-content{
@@ -127,34 +124,26 @@ body {
     .content{
       float:right;
       margin: 0 auto;
-      padding: 1rem;
-      justify-items: center;
-      max-width: 1000px;
-      max-height: auto;
+    }
+
+    .child-content{
+      margin: 0;
     }
 
     img{
-      padding:2px;
-    }
-
-    footer{
-      position: absolute;
+      width: 1000px;
     }
 
   }
 
   @media only screen and (max-width: 1563px) {
-    .content{
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
     img{
       width: 800px;
     }
   }
 
-  @media only screen and (max-width: 1367px) {
+  /* some mobile friendly menu here */
+  @media only screen and (max-width: 1080px) {
     
     body{
       font-size: medium;
@@ -162,8 +151,14 @@ body {
 
     img{
       width:600px;
+      margin: 0 auto;
+      padding: 0;
     }
     
+    .content{
+      float: none;
+    }
+
     .header{
       position: relative;
     }
@@ -171,11 +166,9 @@ body {
     .inner-header{
       position: relative;
     }
-    
+
     .content{
       float:None;
-      max-width: 750px;
-      max-height: auto;
     }
     
     .nav{
@@ -190,45 +183,49 @@ body {
     }
 
     .nav-items{
-      display: inline;
-      padding: 7px 8px;
+      display: block;
+      padding: 2px 5px;
       margin: 1rem;
-      width: fit-content;
     }
+    
   }
 
-  /* some mobile friendly menu here */
-  @media only screen and (max-width: 430px){
-    
+  @media only screen and (max-width: 610px){
+
     img{
-      width: 250px;
-      margin: auto;
-    }
-    
-    .nav{
-      margin: 0;
-    }
-    
-    .nav-contents-mobile{
-      display: inline;
+      width: 350px;
     }
 
+    .nav{
+      display: inline;
+      margin: 10px;
+    }
+
+    .nav-contents-mobile{
+      display: inline;
+      padding: 1rem;
+    }
+    
     .collapse-content{
       display: none;
-      /* background-color: #404040; */
       width: fit-content;
       height: auto;
     }
 
     .nav-items{
       display:block;
+      margin: 10px;
     }
 
     .nav-contents{
       display: none;
     }
+  }
 
-    footer{
-      position: relative;
+
+  @media only screen and (max-width: 360px){
+
+    img{
+      width: 300px;
     }
   }
