@@ -150,7 +150,19 @@ body {
     padding: 1rem;
   }
 
+  footer p{
+    font-size: medium;
+  }
+
   @media only screen and (max-width: 1500px) {
+    body{
+      font-size: medium;
+    }
+
+    footer p{
+      font-size: small;
+    }
+    
     .content{
       float:right;
       margin: 0 auto;
@@ -168,10 +180,6 @@ body {
 
   /* some mobile friendly menu here */
   @media only screen and (max-width: 1185px) {
-    
-    body{
-      font-size: medium;
-    }
     
     .content{
       float: none;
