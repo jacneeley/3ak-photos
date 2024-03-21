@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/base.astro';
+import DisplayImages from "../components/DisplayImages.jsx";
+
+const pageTitle = "3akmm - The Night Rushed Me";
+---
+<Base pageTitle = {pageTitle}>
+    <div class="video">
+        <iframe src="https://www.youtube.com/embed/U52jXSEmy70?si=vDTruESgntySGRzP" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>  
+    </div>
+    <DisplayImages client:load isSlideshow={false}, path={'the_night_rushed_me'} />
+</Base>

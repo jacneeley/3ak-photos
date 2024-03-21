@@ -1,9 +1,10 @@
-#animation img {
+#animate img {
     display: none;
     opacity: 1;
     animation: fadeAnimation ease 10.1s;
 }
-#animation img:first-child {
+
+#animate img:first-child {
     display: block;   
 }
 

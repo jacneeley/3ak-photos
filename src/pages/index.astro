@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/base.astro';
+import DisplayImages from "../components/DisplayImages.jsx";
+
+const pageTitle = "3akmm";
+---
+<Base pageTitle = {pageTitle}>
+    <DisplayImages client:load isSlideshow={true}, path={'home'} />
+</Base>
+

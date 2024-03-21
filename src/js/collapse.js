@@ -1,6 +1,6 @@
-var col = document.getElementsByClassName("collapsible");
-var width = (window.innerWidth > 0) ? window.innerWidth : screen.width;
-var i;
+const col = document.getElementsByClassName("collapsible");
+let width = (window.innerWidth > 0) ? window.innerWidth : screen.width;
+let i;
 
 for (i=0; i < col.length; i++){
     col[i].addEventListener("click", function(){
