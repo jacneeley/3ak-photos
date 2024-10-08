@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/base.astro';
+import DisplayImages from "../components/DisplayImages.jsx";
+
+const pageTitle = "3akmm - wander";
+---
+<Base pageTitle = {pageTitle}>
+    <DisplayImages client:load isSlideshow={false}, path={'wander'} />
+</Base>

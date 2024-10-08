@@ -61,4 +61,3 @@ export default function DisplayImages({ isSlideshow, path }){
         </>
     )
 }
-
