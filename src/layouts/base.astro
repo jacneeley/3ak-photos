@@ -14,12 +14,12 @@ const {pageTitle} = Astro.props;
     <title>{pageTitle}</title>
     <style>@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@200&display=swap');</style>
   </head>
-	<body>
-    <Nav />
-    <slot />
-    <Footer />
-    <script>
-        import "../js/collapse";
-    </script>
-	</body>
+    <body>
+    	<Nav />
+    	<slot />
+    	<Footer />
+    	<script>
+        	import "../js/collapse";
+    	</script>
+    </body>
 </html>

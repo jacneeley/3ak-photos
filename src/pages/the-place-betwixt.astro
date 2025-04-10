@@ -1,0 +1,9 @@
+---
+import Base from "../layouts/base.astro";
+import DisplayImages from "../components/DisplayImages.jsx";
+
+const pageTitle = "3akmm - The Place Betwixt"
+---
+<Base pageTitle = {pageTitle}>
+	<DisplayImages client:load isSlideShow={false} path={"the-place-betwixt"}/>
+</Base>
