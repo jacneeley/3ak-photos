@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/base.astro'
+import '../styles/global.css'
+
+const pageTitle = "3akmm - Finding Concord with Myself";
+const concord = "https://firebasestorage.googleapis.com/v0/b/akphotos-7ae54.appspot.com/o/concord%2FFinding%20Concord_With_Myself_small_30.mp4?alt=media&token=45a313cb-1ece-4426-9a95-9e6ba20208aa";
+---
+<Base pageTitle= {pageTitle}>
+    <div class="video-container">
+        <video 
+            src={concord} 
+            loop 
+            controls 
+            autoplay></video>
+        <p>finding concord within myself - 2025</p>
+    </div>
+</Base>
+
+<style>
+    .video-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        
+    }
+
+    video {
+        width: 90%;
+        height: auto;
+        margin-top: 5rem;
+    }
+
+    p {
+        text-align: right;
+    }
+
+    @media only screen and (min-width: 1186px) {
+        video{
+            width: 80%;
+            max-width: 760px;
+            height:auto;
+        }
+    }
+</style>
