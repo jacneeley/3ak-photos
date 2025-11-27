@@ -6,9 +6,6 @@ export default function DisplayImages({ isSlideshow, path }){
 
     const [images, setImages] = useState([]);
 
-    console.log(database);
-    
-
     useEffect(() => {
         const dbRef = ref(database, path);
         return onValue(dbRef, (snapshot) => {
