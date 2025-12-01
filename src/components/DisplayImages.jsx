@@ -1,23 +1,21 @@
 import React, { useState, useEffect } from 'react';
+import support_webp from '../js/supportwebp';
 
 export default function DisplayImages({ isSlideshow, path, local }){
 
     const [images, setImages] = useState([]);
 
     useEffect(() => {
-        //nuke all this firebase stuff
         if(local){
-            if(!support_webp()){
-                jpgs = path.filter(path => path.includes('.jpg'));
-                setImages(jpgs);
-            }
-            else{
-                setImages(path);
-            }
+            const filter = support_webp() ? 
+                path.filter(path => path.includes('.webp'))
+                :
+                path.filter(path => path.includes('.jpg'));
+            setImages(filter);
 
         }
         
-    }, [images]);
+    }, []);
 
     //only use animation in this useEffect if "isSlideshow "is true.
     if (isSlideshow){
@@ -51,15 +49,4 @@ export default function DisplayImages({ isSlideshow, path, local }){
             </div>}
         </>
     )
-}
-
-//check if browser supports webp
-function support_webp(){
-    let el = document.createElement('canvas');
-
-    if(!!(el.getContext && el.getContext('2d'))){
-        return el.toDataURL('image/webp').indexOf('data:image/webp') == 0;
-    }
-
-    return false;
 }
