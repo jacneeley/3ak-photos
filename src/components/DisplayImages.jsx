@@ -1,28 +1,22 @@
-import { ref, getDatabase, onValue } from "firebase/database";
-import { database } from "./firebaseConfig";
 import React, { useState, useEffect } from 'react';
 
-export default function DisplayImages({ isSlideshow, path }){
+export default function DisplayImages({ isSlideshow, path, local }){
 
     const [images, setImages] = useState([]);
 
     useEffect(() => {
-        const dbRef = ref(database, path);
-        return onValue(dbRef, (snapshot) => {
-            const data = snapshot.val();
-
-            if (snapshot.exists()) {
-                const imagePaths = Object.values(data);
-
-                // Check if the image path already exists in the images array
-                const newPath = imagePaths.filter(path => !images.includes(path));
-
-                //update state only if the new path is different
-                if (newPath.length > 0){
-                    setImages(prevImages => [...prevImages, ...newPath]);
-                }
+        //nuke all this firebase stuff
+        if(local){
+            if(!support_webp()){
+                jpgs = path.filter(path => path.includes('.jpg'));
+                setImages(jpgs);
             }
-        });
+            else{
+                setImages(path);
+            }
+
+        }
+        
     }, [images]);
 
     //only use animation in this useEffect if "isSlideshow "is true.
@@ -57,4 +51,15 @@ export default function DisplayImages({ isSlideshow, path }){
             </div>}
         </>
     )
+}
+
+//check if browser supports webp
+function support_webp(){
+    let el = document.createElement('canvas');
+
+    if(!!(el.getContext && el.getContext('2d'))){
+        return el.toDataURL('image/webp').indexOf('data:image/webp') == 0;
+    }
+
+    return false;
 }

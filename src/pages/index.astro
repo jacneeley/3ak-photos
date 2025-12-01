@@ -3,10 +3,18 @@ import Base from '../layouts/base.astro';
 import DisplayImages from "../components/DisplayImages.jsx";
 
 const pageTitle = "3akmm";
+const dir = import.meta.env.PUBLIC_IMG_DIR;
+const home = [
+	`${dir}/fireplace.webp`,
+	`${dir}/grave.webp`,
+	`${dir}/reflection.webp`,
+	`${dir}/time.webp`,
+	`${dir}/wood.webp`
+];
 ---
 <Base pageTitle = {pageTitle}>
-	<p>Under Construction...</p>
-	<!-- <DisplayImages client:load isSlideshow={true}, path={'home'} /> -->
+	<!-- <p>Under Construction...</p> -->
+	<DisplayImages client:load isSlideshow={true}, path={home} local={true} />
 </Base>
 
 <!-- <script is:inline>
