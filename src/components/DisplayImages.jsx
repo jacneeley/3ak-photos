@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import support_webp from '../js/supportwebp';
 
-export default function DisplayImages({ isSlideshow, path, local }){
+export default function DisplayImages({ isSlideShow, path, local }){
 
     const [images, setImages] = useState([]);
 
@@ -12,13 +12,15 @@ export default function DisplayImages({ isSlideshow, path, local }){
                 :
                 path.filter(path => path.includes('.jpg'));
             setImages(filter);
-
+        }
+        else {
+            setImages(path);
         }
         
     }, []);
 
-    //only use animation in this useEffect if "isSlideshow "is true.
-    if (isSlideshow){
+    //only use animation in this useEffect if "isSlideShow "is true.
+    if (isSlideShow){
         useEffect(() => {
                 let frames = document.getElementById("animate").children
                 const frameCount = frames.length;
@@ -35,7 +37,7 @@ export default function DisplayImages({ isSlideshow, path, local }){
 
     return (
         <>
-            {isSlideshow ? 
+            {isSlideShow ? 
                 <div className="content">
                     <div className="child-content">
                         <div id="animate">

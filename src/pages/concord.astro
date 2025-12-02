@@ -3,15 +3,18 @@ import Base from '../layouts/base.astro'
 import '../styles/global.css'
 
 const pageTitle = "3akmm - Finding Concord with Myself";
-const concord = "https://firebasestorage.googleapis.com/v0/b/akphotos-7ae54.appspot.com/o/concord%2FFinding%20Concord_With_Myself_small_30.mp4?alt=media&token=45a313cb-1ece-4426-9a95-9e6ba20208aa";
+const concord = "https://youtu.be/dYSeHOSufDA?si=OWZ6ItKAIXnOR5l-";
 ---
 <Base pageTitle= {pageTitle}>
     <div class="video-container">
-        <video 
+        <!-- <video 
             src={concord} 
             loop 
             controls 
-            autoplay></video>
+            autoplay></video> -->
+        <div class="video">
+            <iframe src="https://www.youtube.com/embed/dYSeHOSufDA?si=M350lTB6AG0p-pw7" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
         <p>finding concord within myself - 2025</p>
     </div>
 </Base>
@@ -22,24 +25,12 @@ const concord = "https://firebasestorage.googleapis.com/v0/b/akphotos-7ae54.apps
         justify-content: center;
         align-items: center;
         flex-direction: column;
+        margin-top: 2rem;
         
-    }
-
-    video {
-        width: 90%;
-        height: auto;
-        margin-top: 5rem;
     }
 
     p {
         text-align: right;
     }
 
-    @media only screen and (min-width: 1186px) {
-        video{
-            width: 80%;
-            max-width: 760px;
-            height:auto;
-        }
-    }
 </style>
