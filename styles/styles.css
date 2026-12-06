@@ -1,0 +1,55 @@
+    html, body { 
+        padding: 0 ; margin: 0; 
+        background-color: #f1f2f6;
+        color: #444444;
+    }
+
+    body{
+        width: 90%;
+        display: block;
+        margin: 0 auto;
+    }
+
+    header, main, footer {
+        margin: 0; 
+        display: block;
+    }
+
+    header{
+        height: 20%;
+    }
+
+    main { flex: 1; }
+
+    footer {
+        height: 20%;
+    }
+
+    hr {
+        margin-bottom: 1rem;
+    }
+
+    .container{
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    .nav {
+        display: flex;
+        flex-direction: row;
+        gap: 2rem;
+        padding: .5rem;
+    }
+
+    a:link {
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
+    }
+
+    a:visited {
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
+    }
