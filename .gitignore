@@ -24,4 +24,5 @@ pnpm-debug.log*
 **/assets/gallery/
 **/cloudflare
 **/data
+*.bash
 

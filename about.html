@@ -15,7 +15,7 @@
             <div class="nav">
                 <a href="/">home</a>
                 <a href="/about.html">about</a>
-                <!-- <a href="/projects">projects</a> -->
+                <a href="/archive.html">archive</a>
                 <a href="mailto:nacobjeeley@gmail.com">contact</a>
             </div>
             <hr>
@@ -53,6 +53,14 @@
         .info-card img {
             width: 300px;
             height: auto;
+            display: block;
+        }
+
+        @media (max-width: 500px) {
+            .info-card {
+                flex-direction: column;
+            }
         }
     </style>
 </body>
+</html>

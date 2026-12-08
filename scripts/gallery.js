@@ -1,24 +1,7 @@
 const gallery = document.getElementById("photo-gallery");
+const photos = [];
 
-function shuffle(arr) {
-    for (let i = arr.length - 1; i > 0; i--) {
-        let j = Math.floor(Math.random() * i);
-        [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
-}
-
-function randWidth() {
-    const w = Math.floor(Math.random() * 32);
-    console.log(w);
-    if (w <= 25) { return 32; }
-
-    return w;
-
-}
-
-async function displayImages(env) {
-    const photos = [];
-
+async function fetchImages(photos) {
     await fetch("/data/images.json")
         .then(response => {
             if (!response.ok) {
@@ -34,20 +17,55 @@ async function displayImages(env) {
                 for (let i = 0; i < img_obj.length; i++) {
                     img_url = img_obj[i]['variants'][0];
                     photos.push(img_url);
+                    // console.log(photos);
                 }
 
             })
         .catch(error => console.error(error));
+    displayImages(photos[0], photos.length)
+}
 
-    shuffle(photos);
+function renderSlides() {
+    let img_slides = "";
+    img_slides = `
+        <div id="slides">
+            <div id="img">
+                loading images...
+            </div>
+            <div id="controls">
+                <div>
+                    <span id="prev">prev</span>
+                    <span id="next">next</span>
+                    <span id="counter"></span>
+                </div>
+                <div>
+                <span id="grid">grid</span>
+                </div>
+            </div>
+        </div>
+    `;
 
+    gallery.innerHTML = img_slides;
+}
+
+function displayImages(photo, length) {
+    document.getElementById("img").innerHTML = `
+        <a id="photo-link" href='${photo}' target='_blank'>
+            <img id="photo" src='${photo}' style='max-width: 50%; height:auto' loading='lazy'/>
+        </a>
+    `;
+
+    document.getElementById("counter").innerText = `1 of ${length}`;
+}
+
+function displayGrid(photos) {
     let imgs = '';
 
     for (let i = 0; i < photos.length; i++) {
         photo = photos[i];
         let img_tag = `
             <a href='${photo}' target='_blank'>
-                <img src='${photo}' style='width: ${randWidth()}%; height:auto'/>
+                <img src='${photo}' style='width: 32%; height:auto' loading='lazy'/>
             </a>
         `;
         imgs += img_tag;
@@ -57,5 +75,39 @@ async function displayImages(env) {
 
 }
 
-gallery.innerHTML = 'images loading...';
-displayImages("prod");
+renderSlides();
+
+fetchImages(photos);
+
+let count = 0;
+
+const next = document.getElementById("next").addEventListener("click", () => {
+    if (count + 1 < photos.length) {
+        count++;
+
+        let photo = photos[count];
+        document.getElementById("photo-link").href = photo;
+        document.getElementById("photo").src = photo;
+
+        document.getElementById("counter").innerHTML = `${count + 1} of ${photos.length}`;
+    }
+})
+
+const prev = document.getElementById("prev").addEventListener("click", () => {
+    if (count > 0) {
+        count--;
+
+        let photo = photos[count];
+        document.getElementById("photo-link").href = photo;
+        document.getElementById("photo").src = photo;
+
+        document.getElementById("counter").innerHTML = `${count + 1} of ${photos.length}`;
+    }
+});
+
+grid_btn = document.getElementById("grid")
+const view = grid.addEventListener("click", () => {
+    if (grid.innerText === "grid") {
+        displayGrid(photos);
+    }
+});

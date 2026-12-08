@@ -19,7 +19,9 @@
         height: 20%;
     }
 
-    main { flex: 1; }
+    main { 
+        flex: 1;
+    }
 
     footer {
         height: 20%;
@@ -27,6 +29,18 @@
 
     hr {
         margin-bottom: 1rem;
+    }
+
+    a:link {
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
+    }
+
+    a:visited {
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
     }
 
     .container{
@@ -42,14 +56,31 @@
         padding: .5rem;
     }
 
-    a:link {
-        text-decoration: none;
-        color: inherit;
-        cursor: pointer;
+    #slides{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
     }
 
-    a:visited {
-        text-decoration: none;
-        color: inherit;
-        cursor: pointer;
+    #slides img{
+        display: block;
+        margin: 0 auto;
     }
+
+    #controls {
+        display: flex;
+        /* justify-content: space-around; */
+        flex-direction: row;
+        gap: 2rem;
+    }
+
+    #prev, #next, #grid {
+        cursor:pointer;
+    }
+
+    a:hover, #prev:hover, #next:hover, #grid:hover {
+        color:black;
+    }
+
+    
